@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle circular badge behind piece -->
+    <path
+        android:fillColor="#81b64c"
+        android:pathData="M54,20a34,34 0 1,0 0,68a34,34 0 1,0 0,-68z" />
+    <path
+        android:fillColor="#262421"
+        android:pathData="M54,24a30,30 0 1,0 0,60a30,30 0 1,0 0,-60z" />
+    <!-- Crisp stylized Chess King/Crown emblem -->
+    <path
+        android:fillColor="#ebecd0"
+        android:pathData="M52,29h4v5h4v4h-4v5h-4v-5h-4v-4h4z" />
+    <path
+        android:fillColor="#ebecd0"
+        android:pathData="M37,46c0,-3 3,-5 7,-4l6,4l4,-6l4,6l6,-4c4,-1 7,1 7,4l-4,20h-26z" />
+    <path
+        android:fillColor="#81b64c"
+        android:pathData="M40,68h28v4h-28z" />
+    <path
+        android:fillColor="#ebecd0"
+        android:pathData="M36,74h36v5h-36z" />
+</vector>

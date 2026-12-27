@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#262421">
+    <title>Modern Chess</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="vendor/peerjs.min.js" defer></script>
+</head>
+
+<body class="theme-classic">
+    <!-- Game Mode Selection Menu -->
+    <div id="game-mode-menu" class="mode-menu">
+        <div class="menu-panel">
+            <div class="menu-header">
+                <div class="logo-badge">♔</div>
+                <h1>Modern Chess</h1>
+                <p class="subtitle">Edición Android · Offline &amp; Online</p>
+            </div>
+
+            <div class="menu-settings">
+                <div class="setting-group">
+                    <label class="setting-label">⏱️ Reloj</label>
+                    <div class="pill-group" id="time-control-group">
+                        <button type="button" class="pill-btn" data-minutes="0">Sin reloj</button>
+                        <button type="button" class="pill-btn" data-minutes="3">3 min</button>
+                        <button type="button" class="pill-btn" data-minutes="5">5 min</button>
+                        <button type="button" class="pill-btn active" data-minutes="10">10 min</button>
+                        <button type="button" class="pill-btn" data-minutes="15">15 min</button>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <label class="setting-label">🎨 Tablero</label>
+                    <div class="theme-picker" id="menu-theme-picker">
+                        <button type="button" class="theme-swatch active" data-theme="classic" title="Verde Clásico">
+                            <span class="swatch-light" style="background:#ebecd0"></span>
+                            <span class="swatch-dark" style="background:#779556"></span>
+                        </button>
+                        <button type="button" class="theme-swatch" data-theme="wood" title="Madera Nogal">
+                            <span class="swatch-light" style="background:#f0d9b5"></span>
+                            <span class="swatch-dark" style="background:#b58863"></span>
+                        </button>
+                        <button type="button" class="theme-swatch" data-theme="ocean" title="Océano Azul">
+                            <span class="swatch-light" style="background:#dee3e6"></span>
+                            <span class="swatch-dark" style="background:#5a82a6"></span>
+                        </button>
+                        <button type="button" class="theme-swatch" data-theme="slate" title="Pizarra Oscura">
+                            <span class="swatch-light" style="background:#c5ccd6"></span>
+                            <span class="swatch-dark" style="background:#566270"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mode-options">
+                <button type="button" id="mode-pvp" class="mode-btn">
+                    <span class="icon">👥</span>
+                    <span class="mode-text">
+                        <span class="label">Local (2 Jugadores)</span>
+                        <span class="desc">Juega en el mismo dispositivo</span>
+                    </span>
+                </button>
+                <button type="button" id="mode-online" class="mode-btn">
+                    <span class="icon">🌐</span>
+                    <span class="mode-text">
+                        <span class="label">Online (Multijugador)</span>
+                        <span class="desc">Conecta con un amigo vía PeerJS</span>
+                    </span>
+                </button>
+                <div class="ai-row">
+                    <button type="button" id="mode-ai-easy" class="mode-btn ai-btn">
+                        <span class="icon">🌱</span>
+                        <span class="label">IA Fácil</span>
+                    </button>
+                    <button type="button" id="mode-ai-medium" class="mode-btn ai-btn">
+                        <span class="icon">⚡</span>
+                        <span class="label">IA Medio</span>
+                    </button>
+                    <button type="button" id="mode-ai-hard" class="mode-btn ai-btn">
+                        <span class="icon">🔥</span>
+                        <span class="label">IA Difícil</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Online Lobby Menu -->
+    <div id="online-lobby-menu" class="mode-menu hidden">
+        <div class="menu-panel">
+            <h1>🌐 Sala Online</h1>
+            <p class="subtitle">Requiere conexión a internet</p>
+            <div class="lobby-options">
+                <div class="lobby-section">
+                    <h3>Crear Partida</h3>
+                    <p class="lobby-hint">Comparte este ID con tu amigo:</p>
+                    <div class="id-display">
+                        <span id="my-peer-id">Generando ID...</span>
+                        <button type="button" id="copy-id-btn" class="btn small">Copiar</button>
+                    </div>
+                    <p id="host-status" class="status-text">Conectando al servidor...</p>
+                </div>
+                <div class="divider">O</div>
+                <div class="lobby-section">
+                    <h3>Unirse a Partida</h3>
+                    <input type="text" id="peer-id-input" placeholder="Pega el ID de tu amigo" autocomplete="off" spellcheck="false">
+                    <button type="button" id="join-game-btn" class="btn full-width">Unirse a la Partida</button>
+                    <p id="join-status" class="status-text"></p>
+                </div>
+            </div>
+            <button type="button" id="back-to-menu-btn" class="btn secondary full-width">← Volver al Menú</button>
+        </div>
+    </div>
+
+    <!-- Main Game App -->
+    <div class="app-shell">
+        <header class="top-bar">
+            <button type="button" id="menu-btn" class="icon-btn" title="Menú principal" aria-label="Menú">☰</button>
+            <div class="status-pill" id="game-status-pill">
+                <span class="turn-dot white" id="turn-dot"></span>
+                <span id="game-status-text">Turno: Blancas</span>
+            </div>
+            <div class="top-bar-actions">
+                <button type="button" id="theme-cycle-btn" class="icon-btn" title="Cambiar tema del tablero" aria-label="Tema">🎨</button>
+                <button type="button" id="flip-btn" class="icon-btn" title="Voltear tablero" aria-label="Voltear">⇅</button>
+                <button type="button" id="sound-btn" class="icon-btn" title="Sonido" aria-label="Sonido">🔊</button>
+            </div>
+        </header>
+
+        <div class="app-container">
+            <aside class="sidebar left-sidebar">
+                <div class="player-panel top-player" id="panel-top">
+                    <div class="avatar avatar-black" id="avatar-top">♚</div>
+                    <div class="info">
+                        <div class="name-row">
+                            <span class="name" id="name-top">Negras</span>
+                            <span class="material-badge hidden" id="material-top"></span>
+                        </div>
+                        <div class="captured-pieces" id="captured-top"></div>
+                    </div>
+                    <div class="timer" id="timer-top">10:00</div>
+                </div>
+
+                <div class="game-controls desktop-controls">
+                    <button type="button" id="reset-btn" class="btn">Nueva</button>
+                    <button type="button" id="undo-btn" class="btn secondary">Deshacer</button>
+                </div>
+
+                <div class="player-panel bottom-player" id="panel-bottom">
+                    <div class="avatar avatar-white" id="avatar-bottom">♔</div>
+                    <div class="info">
+                        <div class="name-row">
+                            <span class="name" id="name-bottom">Blancas</span>
+                            <span class="material-badge hidden" id="material-bottom"></span>
+                        </div>
+                        <div class="captured-pieces" id="captured-bottom"></div>
+                    </div>
+                    <div class="timer" id="timer-bottom">10:00</div>
+                </div>
+            </aside>
+
+            <main class="board-container">
+                <div class="board-frame">
+                    <div id="chessboard" class="chessboard">
+                        <!-- Squares generated by JS -->
+                    </div>
+                </div>
+
+                <div id="promotion-modal" class="modal hidden">
+                    <h3>Promoción de Peón</h3>
+                    <p class="modal-sub">Elige tu nueva pieza</p>
+                    <div class="promotion-options">
+                        <button type="button" class="promo-piece" data-piece="q" aria-label="Dama"></button>
+                        <button type="button" class="promo-piece" data-piece="r" aria-label="Torre"></button>
+                        <button type="button" class="promo-piece" data-piece="b" aria-label="Alfil"></button>
+                        <button type="button" class="promo-piece" data-piece="n" aria-label="Caballo"></button>
+                    </div>
+                </div>
+
+                <div id="game-over-modal" class="modal hidden">
+                    <div class="game-over-icon" id="game-over-icon">🏆</div>
+                    <h2 id="game-over-title">Jaque Mate</h2>
+                    <p id="game-over-message">Ganan las Blancas</p>
+                    <div class="modal-actions">
+                        <button type="button" id="play-again-btn" class="btn">Jugar de Nuevo</button>
+                        <button type="button" id="game-over-menu-btn" class="btn secondary">Menú</button>
+                    </div>
+                </div>
+            </main>
+
+            <aside class="sidebar right-sidebar">
+                <div class="history-header">
+                    <h3>Historial</h3>
+                    <span class="move-count" id="move-count">0 mov.</span>
+                </div>
+                <div class="move-history" id="move-history">
+                    <div class="history-empty">Sin movimientos aún</div>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="mobile-controls">
+            <button type="button" id="mobile-reset-btn" class="btn">↻ Nueva</button>
+            <button type="button" id="mobile-undo-btn" class="btn secondary">↶ Deshacer</button>
+            <button type="button" id="mobile-flip-btn" class="btn secondary">⇅ Voltear</button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

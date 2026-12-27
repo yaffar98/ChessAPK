@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ChessAPK" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">#302e2b</item>
+        <item name="android:statusBarColor">#262421</item>
+        <item name="android:navigationBarColor">#262421</item>
+        <item name="colorPrimary">#81b64c</item>
+        <item name="colorPrimaryDark">#262421</item>
+        <item name="colorAccent">#81b64c</item>
+    </style>
+</resources>
