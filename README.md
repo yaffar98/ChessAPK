@@ -4,10 +4,9 @@ Versión nativa para Android (`.apk`) **mejorada al 100%** basada en [ChessAPP](
 
 ## 📲 Cómo instalar en tu teléfono Android
 
-1. Ve a la pestaña **[Releases](https://github.com/yaffar98/ChessAPK/releases)** de este repositorio.
-2. Descarga el archivo **`ChessAPK-v1.0.0.apk`** en tu teléfono.
-3. Abre el archivo descargado; si Android lo solicita, habilita **"Instalar apps desconocidas"** para tu navegador o gestor de archivos.
-4. Pulsa **Instalar** y disfruta de **Modern Chess**.
+1. Descarga el APK firmado directamente aquí: **[ChessAPK-v1.0.0.apk](https://github.com/yaffar98/ChessAPK/raw/main/releases/ChessAPK-v1.0.0.apk)** (o desde la carpeta `releases/` / pestaña **[Releases](https://github.com/yaffar98/ChessAPK/releases)**).
+2. Abre el archivo descargado en tu teléfono Android; si lo solicita, habilita **"Instalar apps desconocidas"** para tu navegador o gestor de archivos.
+3. Pulsa **Instalar** y disfruta de **Modern Chess**.
 
 ## ✨ Mejoras incluidas en ChessAPK
 
